@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>chromix-three for Chrome</title>
+    <meta
+      name="claude:search"
+      content="Landing page for chromix-three, an open source tool that controls open Chrome tabs from a terminal, script or hotkey. Laid out like a manual page: visitors copy the install command, download the required Chrome extension, start the server and read a short list of commands. Light grey text on a dark grey background with a blinking cursor."
+    />
+    <meta
+      name="description"
+      content="Control your open Chrome tabs from a terminal, a script or a hotkey."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <link
+      rel="icon"
+      href="favicon.svg"
+      type="image/svg+xml"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --mono: Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+        --bg: #181818;
+        --text: #e8e8e8;
+        --soft: #a0a0a0;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        max-width: 1200px;
+        margin: 0;
+        padding: clamp(28px, 7vh, 64px) clamp(20px, 5vw, 64px) 28px;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      code,
+      button,
+      .download {
+        font-family: var(--mono);
+        font-size: 16px;
+        font-weight: 400;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 9vw, 44px);
+        line-height: 1.1;
+      }
+      h1::after {
+        content: '';
+        display: inline-block;
+        width: 0.55em;
+        height: 0.95em;
+        margin-left: 0.08em;
+        vertical-align: -0.16em;
+        background: var(--text);
+        animation: blink 1.06s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      p,
+      dl,
+      dd {
+        margin: 0;
+      }
+      .intro {
+        margin: 10px 0 36px;
+        font-size: 18px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        margin-bottom: 26px;
+      }
+      h2 {
+        margin: 0;
+        color: var(--soft);
+        line-height: 24px;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      section:first-of-type code {
+        word-break: break-all;
+      }
+      .note {
+        max-width: 66ch;
+        margin-top: 4px;
+        color: var(--soft);
+      }
+      .note code {
+        color: var(--text);
+      }
+      button {
+        margin: -10px 0 -10px 6px;
+        padding: 10px;
+        border: 0;
+        background: none;
+        color: var(--soft);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      button:hover {
+        color: var(--text);
+      }
+      .download {
+        display: inline-block;
+        margin-top: -6px;
+        padding: 6px 10px;
+        background: var(--text);
+        color: var(--bg);
+        text-decoration: none;
+      }
+      .download:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      dl div {
+        display: grid;
+        grid-template-columns: 24em minmax(0, 1fr);
+      }
+      dd {
+        color: var(--soft);
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 24px;
+        margin-left: 104px;
+      }
+      footer a {
+        padding: 8px 0;
+        color: var(--text);
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 2px;
+      }
+      @media (max-width: 760px) {
+        section,
+        dl div {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        h2 {
+          margin-bottom: 6px;
+        }
+        .download {
+          margin-top: 0;
+        }
+        dl div + div {
+          margin-top: 10px;
+        }
+        footer {
+          margin-left: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1::after {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>chromix-three</h1>
+      <p class="intro">Control your open Chrome tabs from a terminal, a script or a hotkey.</p>
+      <section>
+        <h2>Install</h2>
+        <div>
+          <code
+            >npm install -g
+            https://github.com/hparcells/chromix-three/releases/latest/download/chromix-three.tgz</code
+          >
+          <button type="button">copy</button>
+        </div>
+      </section>
+      <section>
+        <h2>Extension</h2>
+        <div>
+          <a
+            class="download"
+            href="https://github.com/hparcells/chromix-three/releases/latest/download/chromix-three-extension.zip"
+            >Download the extension (.zip)</a
+          >
+          <p class="note">
+            Required: commands can't reach Chrome without it. Unzip it, open
+            <code>chrome://extensions</code>, turn on Developer mode, then click Load unpacked.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>Server</h2>
+        <div>
+          <code>chromix-three-server</code>
+          <button type="button">copy</button>
+          <p class="note">Leave it running and use a second terminal for commands.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Commands</h2>
+        <dl>
+          <div>
+            <dt><code>chromix-three ls -p</code></dt>
+            <dd>See your open tabs</dd>
+          </div>
+          <div>
+            <dt><code>chromix-three focus mail.google.com</code></dt>
+            <dd>Jump to a tab</dd>
+          </div>
+          <div>
+            <dt><code>chromix-three open https://example.com</code></dt>
+            <dd>Open a page</dd>
+          </div>
+          <div>
+            <dt><code>chromix-three reload localhost</code></dt>
+            <dd>Refresh your dev site</dd>
+          </div>
+          <div>
+            <dt><code>chromix-three rm stackoverflow.com</code></dt>
+            <dd>Close every tab from a site</dd>
+          </div>
+          <div>
+            <dt><code>chromix-three help</code></dt>
+            <dd>See everything else</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/hparcells/chromix-three/blob/master/INSTALL-INSTRUCTIONS.md"
+        >Full install guide</a
+      >
+      <a href="https://github.com/hparcells/chromix-three">Source on GitHub</a>
+    </footer>
+    <script>
+      for (const button of document.querySelectorAll('button')) {
+        button.addEventListener('click', async () => {
+          const command = button.previousElementSibling;
+          try {
+            await navigator.clipboard.writeText(command.textContent.replace(/\s+/g, ' ').trim());
+            button.textContent = 'copied';
+          } catch {
+            getSelection().selectAllChildren(command);
+            button.textContent = 'selected';
+          }
+          setTimeout(() => {
+            button.textContent = 'copy';
+          }, 1600);
+        });
+      }
+    </script>
+  </body>
+</html>
