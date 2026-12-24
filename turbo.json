@@ -1,0 +1,19 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["tsconfig.base.json"],
+  "tasks": {
+    "@chromix-three/client#build": {
+      "outputs": ["$TURBO_ROOT$/dist/client/**"]
+    },
+    "@chromix-three/server#build": {
+      "outputs": ["$TURBO_ROOT$/dist/server/**"]
+    },
+    "@chromix-three/extension#build": {
+      "outputs": ["$TURBO_ROOT$/dist/extension/**"]
+    },
+    "lint": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/eslint.config.mjs", "$TURBO_ROOT$/.prettierrc"],
+      "outputs": []
+    }
+  }
+}

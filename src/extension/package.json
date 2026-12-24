@@ -1,0 +1,13 @@
+{
+  "name": "@chromix-three/extension",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node -e \"fs.copyFileSync('manifest.json', '../../dist/extension/manifest.json')\"",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10"
+  }
+}

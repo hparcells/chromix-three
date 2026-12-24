@@ -1,0 +1,8 @@
+# Folders
+.turbo/
+chromix-too/
+dist/
+node_modules/
+
+# Files
+*.log
