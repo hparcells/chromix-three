@@ -49,9 +49,11 @@ jobs:
       - name: Package the extension and the commands
         run: |
           mkdir release
-          cp -r dist/extension "chromix-three-extension-$GITHUB_REF_NAME"
-          zip -r "release/chromix-three-extension-$GITHUB_REF_NAME.zip" "chromix-three-extension-$GITHUB_REF_NAME"
-          npm pack --pack-destination release
+          cp -r dist/extension chromix-three-extension
+          zip -r release/chromix-three-extension.zip chromix-three-extension
+          npm pack
+          # No version in the names, so links to the latest release never change
+          mv chromix-three-*.tgz release/chromix-three.tgz
 
       - name: Publish the release
         env:

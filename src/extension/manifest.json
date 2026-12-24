@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chromix-Three",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Command-line access to Chrome's extension APIs.",
   "action": {
     "default_popup": "popup.html"
