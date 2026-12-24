@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check that the versions match the tag
+        run: |
+          for file in package.json src/extension/manifest.json; do
+            version=$(jq -r .version "$file")
+            if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+              echo "::error file=$file::Version is $version, but the tag is $GITHUB_REF_NAME"
+              exit 1
+            fi
+          done
+
+      - name: Get the release notes from the changelog
+        run: |
+          awk -v heading="## [${GITHUB_REF_NAME#v}]" '
+            index($0, heading) == 1 { found = 1; next }
+            /^## / { found = 0 }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error file=CHANGELOG.md::No notes for $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+
+      - name: Package the extension and the commands
+        run: |
+          mkdir release
+          cp -r dist/extension "chromix-three-extension-$GITHUB_REF_NAME"
+          zip -r "release/chromix-three-extension-$GITHUB_REF_NAME.zip" "chromix-three-extension-$GITHUB_REF_NAME"
+          npm pack --pack-destination release
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

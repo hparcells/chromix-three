@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "packageManager": "npm@8.1.4",
+  "files": [
+    "dist/client",
+    "dist/server"
+  ],
   "workspaces": [
     "src/*"
   ],
@@ -12,6 +16,9 @@
     "dev": "turbo watch build dev",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint --force -- --fix"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
