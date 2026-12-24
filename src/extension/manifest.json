@@ -6,5 +6,18 @@
   "background": {
     "service_worker": "background.js",
     "type": "module"
-  }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqUwi5GkkU5hXHLhLnjcV5nXg65lHSAS2E/xJSI0mJqFMj8jqHWkox8kGPG6fcAvAuZCUq4nS9fxgyxGpzEvmhAlu8v+5MOMvug5H4XUOqtETK+B6LUoeY5ZFNzcBKzgx6mS9NnfYVjWFqXX2i/F+LzTHX8XHVGE4cuvauIpnyAA40CBdabgyGytrmZQfUQpwYrHDP68e0xgiHGtMz48dteQDXtwk/ZWGvegDzUxJwyvBdamYOxgrB5Si8roqiPOaMo29SPATrluWEuNjx3Urxmbu8mwv9cMCMWKff0S9fN5WO1OZqIEt9R2kMqnJ1UAPBwk/b8G9Bl3sc6U60mh6cQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "alarms",
+    "bookmarks",
+    "history",
+    "notifications",
+    "sessions",
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": ["http://127.0.0.1/*"]
 }

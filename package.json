@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo watch build",
+    "dev": "turbo watch build dev",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint --force -- --fix"
   },
@@ -23,5 +23,9 @@
     "prettier": "^3.10.3",
     "turbo": "^2.11.17",
     "typescript": "~6.0.3"
+  },
+  "bin": {
+    "chromix-three": "./dist/client/index.js",
+    "chromix-three-server": "./dist/server/index.js"
   }
 }
