@@ -1,6 +1,6 @@
 # chromix-three
 
-Control Chrome from the command line.
+Control Google Chrome from the command line.
 
 ```shell
 chromix-three focus mail.google.com    # jump to your Gmail tab
