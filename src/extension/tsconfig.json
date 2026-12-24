@@ -3,7 +3,7 @@
   "compilerOptions": {
     "rootDir": "src",
     "outDir": "../../dist/extension",
-    "lib": ["ES2023", "WebWorker"],
+    "lib": ["ES2023", "DOM"],
     "types": ["chrome"]
   },
   "include": ["src"]

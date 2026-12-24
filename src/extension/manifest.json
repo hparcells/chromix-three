@@ -3,6 +3,9 @@
   "name": "Chromix-Three",
   "version": "1.0.0",
   "description": "Command-line access to Chrome's extension APIs.",
+  "action": {
+    "default_popup": "popup.html"
+  },
   "background": {
     "service_worker": "background.js",
     "type": "module"

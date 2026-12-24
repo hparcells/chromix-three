@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chromix-Three</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        width: 240px;
+        margin: 0;
+        padding: 16px;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 15px;
+      }
+      h1::before {
+        content: '';
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #9aa0a6;
+      }
+      [data-status='connected'] h1::before {
+        background: #1e8e3e;
+      }
+      [data-status='disconnected'] h1::before {
+        background: #d93025;
+      }
+      [data-status='otherProfile'] h1::before {
+        background: #f29900;
+      }
+      p {
+        margin: 6px 0 0;
+      }
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      p:empty {
+        display: none;
+      }
+      #install {
+        display: none;
+      }
+      [data-status='disconnected'] #install {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Connecting…</h1>
+    <p id="detail"></p>
+    <p id="install">
+      First time?
+      <a
+        href="https://github.com/hparcells/chromix-three/blob/master/INSTALL-INSTRUCTIONS.md"
+        target="_blank"
+        >See the install instructions</a
+      >.
+    </p>
+    <script
+      type="module"
+      src="popup.js"
+    ></script>
+  </body>
+</html>
