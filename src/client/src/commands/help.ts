@@ -12,10 +12,21 @@ ${chalk.bold('Flags:')} active pinned audible muted highlighted discarded autoDi
 
 ${chalk.bold('Exit status:')} 0 on success, 1 on failure or if no tab matches, 2 if used incorrectly.`;
 
-function describe({ names, usage, description }: Command): string {
+function describe({ names, description }: Command): string {
   const aliases = names.slice(1).join(', ');
-  const also = aliases && chalk.dim(` (also: ${aliases})`);
-  return `  ${chalk.cyan(usage.padEnd(36))} ${description}${also}`;
+  return description + (aliases && chalk.dim(` (also: ${aliases})`));
+}
+
+function formatRow(command: Command): string {
+  return `  ${chalk.cyan(command.usage.padEnd(36))} ${describe(command)}`;
+}
+
+export function isHelpFlag(arg: string): boolean {
+  return arg === '-h' || arg === '--help';
+}
+
+export function showUsage(command: Command): void {
+  console.log(`${chalk.bold('Usage:')} chromix-three ${command.usage}\n\n${describe(command)}`);
 }
 
 export function createHelp(commands: Command[]): Command {
@@ -24,7 +35,7 @@ export function createHelp(commands: Command[]): Command {
     usage: 'help',
     description: 'show this text',
     async run() {
-      const lines = [...commands, help].map(describe).join('\n');
+      const lines = [...commands, help].map(formatRow).join('\n');
       console.log(
         `${chalk.bold('Usage:')} chromix-three <command> [arguments]\n\n${chalk.bold('Commands:')}\n${lines}\n\n${DETAILS}`
       );

@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `chromix-three ls --json`, which lists tabs as JSON.
 - Colors in the terminal.
 
+### Fixed
+
+- `-h` and `--help` after a command now show its help instead of running it. Before, `rm -h` could close tabs.
+
 ## [2.0.0] - 2026-12-24
 
 ### Added

@@ -1,0 +1,16 @@
+{
+  "files.exclude": {
+    "**/.turbo": true,
+    "chromix-too": true,
+    "dist": true,
+    "node_modules": true,
+    ".prettierrc": true,
+    "cspell.json": true,
+    "eslint.config.mjs": true,
+    "LICENSE": true,
+    "package-lock.json": true,
+    "tsconfig.base.json": true,
+    "turbo.json": true,
+    "**/tsconfig.json": true,
+  }
+}

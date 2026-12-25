@@ -1,7 +1,7 @@
 import { UsageError, type Command } from '../helpers.js';
 import { file } from './file.js';
 import { focus, select } from './focus.js';
-import { createHelp } from './help.js';
+import { createHelp, isHelpFlag, showUsage } from './help.js';
 import { install, uninstall } from './install.js';
 import { list, listIds } from './list.js';
 import { navigate } from './navigate.js';
@@ -38,6 +38,10 @@ export async function runCommand(name: string, args: string[]): Promise<void> {
   const command = commandsByName.get(name);
   if (!command) {
     throw new UsageError(`Unknown command: ${name}. See chromix-three --help`);
+  }
+  if (args.some(isHelpFlag)) {
+    showUsage(command);
+    return;
   }
   await command.run(args);
 }
