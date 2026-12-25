@@ -1,4 +1,4 @@
-import { styleText } from 'node:util';
+import chalk from 'chalk';
 import { tabAddress, type Tab } from './tabs.js';
 
 const GAP = '  ';
@@ -68,13 +68,14 @@ export function formatTable(tabs: Tab[], terminalWidth: number): string {
   const titleWidth = Math.min(columnWidth(titles), titleSpace);
   const addressWidth = Math.min(columnWidth(addresses), available - titleWidth);
 
-  const [header, ...rows] = ids.map((id, index) =>
-    [
-      id.padStart(idWidth),
-      fit(titles[index], titleWidth),
-      truncate(addresses[index], addressWidth)
-    ].join(GAP)
+  const [header, ...rows] = ids.map((id, index) => [
+    id.padStart(idWidth),
+    fit(titles[index], titleWidth),
+    truncate(addresses[index], addressWidth)
+  ]);
+  const rule = [idWidth, titleWidth, addressWidth].map((width) => '─'.repeat(width));
+  const lines = rows.map(([id, title, address]) =>
+    [chalk.cyan(id), title, chalk.dim(address)].join(GAP)
   );
-  const rule = [idWidth, titleWidth, addressWidth].map((width) => '─'.repeat(width)).join(GAP);
-  return [styleText('bold', header), rule, ...rows].join('\n');
+  return [chalk.bold(header.join(GAP)), chalk.dim(rule.join(GAP)), ...lines].join('\n');
 }

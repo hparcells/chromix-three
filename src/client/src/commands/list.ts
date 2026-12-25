@@ -1,3 +1,4 @@
+import chalk from 'chalk';
 import { tabAddress } from '../tabs.js';
 import { forMatchingTabs, getMatchingTabs, type Command } from '../helpers.js';
 import { formatTable } from '../table.js';
@@ -24,7 +25,7 @@ export const list: Command = {
       return;
     }
     await forMatchingTabs(filters, async (tab) => {
-      console.log(`${tab.id} ${tabAddress(tab)} ${tab.title ?? ''}`);
+      console.log(`${chalk.cyan(tab.id)} ${chalk.dim(tabAddress(tab))} ${tab.title ?? ''}`);
     });
   }
 };

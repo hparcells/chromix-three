@@ -7,6 +7,9 @@
     "build": "tsc",
     "lint": "eslint ."
   },
+  "dependencies": {
+    "chalk": "^6.0.1"
+  },
   "devDependencies": {
     "@chromix-three/shared": "*",
     "@types/node": "^24.0.0"

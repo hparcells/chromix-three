@@ -1,5 +1,6 @@
 #! /usr/bin/env node
 
+import { chalkStderr } from 'chalk';
 import { UsageError } from './helpers.js';
 import { runCommand } from './commands/index.js';
 
@@ -13,6 +14,6 @@ try {
   await runCommand(name, args);
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
-  console.error(`chromix-three: ${message.replace(/\s*\n\s*/g, ' ')}`);
+  console.error(`${chalkStderr.red('chromix-three:')} ${message.replace(/\s*\n\s*/g, ' ')}`);
   process.exitCode = error instanceof UsageError ? 2 : 1;
 }

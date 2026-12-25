@@ -17,6 +17,9 @@
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint --force -- --fix"
   },
+  "dependencies": {
+    "chalk": "^6.0.1"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
