@@ -10,6 +10,7 @@ import { ping } from './ping.js';
 import { raw } from './raw.js';
 import { reload } from './reload.js';
 import { remove } from './remove.js';
+import { version } from './version.js';
 
 const commands: Command[] = [
   list,
@@ -24,7 +25,8 @@ const commands: Command[] = [
   raw,
   ping,
   install,
-  uninstall
+  uninstall,
+  version
 ];
 const commandsByName = new Map(
   [...commands, createHelp(commands)].flatMap((command) =>

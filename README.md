@@ -35,6 +35,7 @@ chromix-three <command> [arguments]
 | `ping`                      | Check that everything is connected                        |
 | `install`                   | Let Chrome start the server. Run it once.                 |
 | `uninstall`                 | Undo `install`                                            |
+| `version`                   | Show the installed version. Also `--version` or `-v`.     |
 | `help`                      | Show all commands, aliases and filters                    |
 
 ### Filters
