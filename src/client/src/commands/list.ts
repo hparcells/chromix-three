@@ -2,6 +2,7 @@ import chalk from 'chalk';
 import { tabAddress } from '../tabs.js';
 import { forMatchingTabs, getMatchingTabs, UsageError, type Command } from '../helpers.js';
 import { formatTable } from '../table.js';
+import { clean, toJson } from '../text.js';
 
 const PRETTY_FLAGS = ['--pretty', '-p'];
 const JSON_FLAG = '--json';
@@ -16,7 +17,7 @@ async function printTable(filters: string[]): Promise<void> {
 }
 
 async function printJson(filters: string[]): Promise<void> {
-  console.log(JSON.stringify(await getMatchingTabs(filters)));
+  console.log(toJson(await getMatchingTabs(filters)));
 }
 
 export const list: Command = {
@@ -39,7 +40,9 @@ export const list: Command = {
       return;
     }
     await forMatchingTabs(filters, async (tab) => {
-      console.log(`${chalk.cyan(tab.id)} ${chalk.dim(tabAddress(tab))} ${tab.title ?? ''}`);
+      console.log(
+        `${chalk.cyan(tab.id)} ${chalk.dim(clean(tabAddress(tab)))} ${clean(tab.title ?? '')}`
+      );
     });
   }
 };

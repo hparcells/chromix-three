@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `-h` and `--help` after a command now show its help instead of running it. Before, `rm -h` could close tabs.
 - Two Windows accounts can now use chromix-three at the same time.
 
+### Security
+
+- Page titles can no longer control the terminal. Before, a website could hide or fake rows in `chromix-three ls`.
+
 ## [2.0.0] - 2026-12-24
 
 ### Added

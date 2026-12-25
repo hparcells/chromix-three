@@ -1,11 +1,11 @@
 import chalk from 'chalk';
 import { tabAddress, type Tab } from './tabs.js';
+import { clean } from './text.js';
 
 const GAP = '  ';
 const MIN_TEXT_WIDTH = 20;
 const DOUBLE_WIDTH =
   /[\u1100-\u115f\u2e80-\u303e\u3041-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]|\p{Emoji_Presentation}|\ufe0f/u;
-const INVISIBLE = /[\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 
 const segmenter = new Intl.Segmenter();
 
@@ -19,13 +19,6 @@ function characterWidth(character: string): number {
 
 function textWidth(text: string): number {
   return characters(text).reduce((total, character) => total + characterWidth(character), 0);
-}
-
-function clean(text: string): string {
-  return text
-    .replace(INVISIBLE, '')
-    .replace(/[\p{Cc}\s]+/gu, ' ')
-    .trim();
 }
 
 function shortenAddress(address: string): string {

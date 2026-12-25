@@ -1,5 +1,6 @@
 import { callChrome } from '../connection.js';
 import { requireArguments, type Command } from '../helpers.js';
+import { toJson } from '../text.js';
 
 function parseRawArgument(text: string): unknown {
   try {
@@ -16,6 +17,6 @@ export const raw: Command = {
   async run(args) {
     requireArguments(args, raw.usage);
     const [path, ...rest] = args;
-    console.log(JSON.stringify(await callChrome(path, ...rest.map(parseRawArgument))));
+    console.log(toJson(await callChrome(path, ...rest.map(parseRawArgument))));
   }
 };
