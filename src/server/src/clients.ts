@@ -1,15 +1,18 @@
 import type { ChromeRequest, Reply, SocketFileName, WindowsPipe } from '@chromix-three/shared';
 import { once } from 'node:events';
 import { rmSync } from 'node:fs';
-import { createServer, type Socket } from 'node:net';
+import { connect, createServer, type Socket } from 'node:net';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-import { askExtension } from './extension.js';
+import { askExtension, sendToExtension } from './extension.js';
 import { parseJson } from './json.js';
 
 const windowsPipe: WindowsPipe = '\\\\.\\pipe\\chromix-three';
 const socketFileName: SocketFileName = '.chromix-three.sock';
+const onWindows = process.platform === 'win32';
+const address = onWindows ? windowsPipe : join(homedir(), socketFileName);
+const retryMs = 2000;
 
 function isChromeRequest(message: unknown): message is ChromeRequest {
   return (
@@ -50,17 +53,40 @@ function handleClient(socket: Socket): void {
   });
 }
 
-export async function listenForClients(): Promise<void> {
-  const onWindows = process.platform === 'win32';
-  const path = onWindows ? windowsPipe : join(homedir(), socketFileName);
+function isInUse(path: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = connect(path);
+    socket.on('connect', () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.on('error', () => {
+      resolve(false);
+    });
+  });
+}
 
+async function listen(): Promise<void> {
   if (!onWindows) {
-    rmSync(path, { force: true });
+    if (await isInUse(address)) {
+      throw new Error(`${address} is in use`);
+    }
+    rmSync(address, { force: true });
     process.umask(0o177);
   }
 
   const server = createServer(handleClient);
-  server.listen(path);
+  server.listen(address);
   await once(server, 'listening');
-  console.log(`Listening for clients on ${path}`);
+}
+
+export async function listenForClients(): Promise<void> {
+  try {
+    await listen();
+    sendToExtension({ status: 'connected' });
+  } catch (error) {
+    console.error(error);
+    sendToExtension({ status: 'otherProfile' });
+    setTimeout(listenForClients, retryMs);
+  }
 }

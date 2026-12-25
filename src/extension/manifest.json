@@ -1,8 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Chromix-Three",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Command-line access to Chrome's extension APIs.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
   "action": {
     "default_popup": "popup.html"
   },
@@ -16,11 +22,11 @@
     "alarms",
     "bookmarks",
     "history",
+    "nativeMessaging",
     "notifications",
     "sessions",
     "storage",
     "tabs",
     "webNavigation"
-  ],
-  "host_permissions": ["http://127.0.0.1/*"]
+  ]
 }

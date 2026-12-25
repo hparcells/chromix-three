@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc && node -e \"for (const file of ['manifest.json', 'popup.html']) fs.copyFileSync(file, '../../dist/extension/' + file)\"",
+    "build": "tsc && node -e \"for (const file of ['manifest.json', 'popup.html', 'icons']) fs.cpSync(file, '../../dist/extension/' + file, { recursive: true })\"",
     "lint": "eslint ."
   },
   "devDependencies": {

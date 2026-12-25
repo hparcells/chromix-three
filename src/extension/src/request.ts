@@ -1,4 +1,4 @@
-import type { ChromeRequest, ExtensionRequest } from '@chromix-three/shared';
+import type { ChromeRequest, ExtensionReply, ExtensionRequest } from '@chromix-three/shared';
 
 async function run({ path, args }: ChromeRequest): Promise<unknown> {
   if (path === 'ping') {
@@ -23,15 +23,16 @@ async function run({ path, args }: ChromeRequest): Promise<unknown> {
   return typeof value === 'function' ? Reflect.apply(value, parent, args) : value;
 }
 
-export async function handleRequest(request: ExtensionRequest): Promise<string> {
+export async function handleRequest(request: ExtensionRequest): Promise<ExtensionReply> {
   const { id } = request;
   try {
     const result = (await run(request)) ?? null;
     if (typeof result === 'function' || typeof result === 'symbol') {
       throw new Error(`Result cannot be serialized: ${request.path}`);
     }
-    return JSON.stringify({ id, result });
+
+    return { id, result: JSON.parse(JSON.stringify(result)) as unknown };
   } catch (error) {
-    return JSON.stringify({ id, error: error instanceof Error ? error.message : String(error) });
+    return { id, error: error instanceof Error ? error.message : String(error) };
   }
 }

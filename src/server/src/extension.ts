@@ -1,18 +1,9 @@
-import type {
-  ChromeRequest,
-  ExtensionReply,
-  ExtensionRequest,
-  Reply,
-  WebSocketUrl
-} from '@chromix-three/shared';
-import { once } from 'node:events';
-import { WebSocketServer, type WebSocket } from 'ws';
+import type { ChromeRequest, ExtensionReply, Reply, ServerMessage } from '@chromix-three/shared';
 import { parseJson } from './json.js';
 
-const url: WebSocketUrl = 'ws://127.0.0.1:7443';
-// Fixed by `key` in the extension manifest. Checking it stops web pages posing as the extension.
-const extensionOrigin = 'chrome-extension://laahffnbipkngbbpegkhkkidmmbnhgod';
-const replyTimeoutMs = 30_000;
+const replyTimeoutMs = 30000;
+const maxMessageBytes = 1024 * 1024;
+const headerBytes = 4;
 
 interface PendingRequest {
   resolve: (reply: Reply) => void;
@@ -20,9 +11,8 @@ interface PendingRequest {
 }
 
 const pending = new Map<number, PendingRequest>();
-let extension: WebSocket | null = null;
-// Not starting at 0 keeps a late reply to a previous server run from matching a new request.
-let lastId = Date.now();
+let lastId = 0;
+let bodyBytes: number | null = null;
 
 function isExtensionReply(message: unknown): message is ExtensionReply {
   return (
@@ -34,7 +24,6 @@ function isExtensionReply(message: unknown): message is ExtensionReply {
   );
 }
 
-/** Replies to a request, unless that already happened. */
 function settle(id: number, reply: Reply): void {
   const request = pending.get(id);
   if (request) {
@@ -52,56 +41,57 @@ function handleMessage(data: Buffer): void {
   }
 }
 
-function handleClose(): void {
-  extension = null;
-  console.log('Extension disconnected');
-  for (const id of pending.keys()) {
-    settle(id, { error: 'The extension disconnected before replying' });
+function readPart(): Buffer | null {
+  const size = bodyBytes ?? headerBytes;
+  const part = process.stdin.read(size) as Buffer | null;
+  return part?.length === size ? part : null;
+}
+
+function readMessages(): void {
+  for (let part = readPart(); part; part = readPart()) {
+    if (bodyBytes === null) {
+      bodyBytes = part.readUInt32LE();
+    } else {
+      bodyBytes = null;
+      handleMessage(part);
+    }
   }
 }
 
-function handleConnection(socket: WebSocket): void {
-  socket.on('error', () => {});
-
-  if (extension) {
-    socket.close(1013, 'Another extension is already connected');
-    return;
+export function sendToExtension(message: ServerMessage): boolean {
+  const body = Buffer.from(JSON.stringify(message));
+  if (body.length > maxMessageBytes) {
+    return false;
   }
-
-  extension = socket;
-  console.log('Extension connected.');
-  socket.on('message', handleMessage);
-  socket.on('close', handleClose);
+  const header = Buffer.alloc(headerBytes);
+  header.writeUInt32LE(body.length);
+  process.stdout.write(Buffer.concat([header, body]));
+  return true;
 }
 
 export function askExtension({ path, args }: ChromeRequest): Promise<Reply> {
   return new Promise((resolve) => {
-    if (!extension) {
-      resolve({ error: 'The extension is not connected; is Chrome running with it enabled?' });
-      return;
-    }
-
     lastId += 1;
-    const request: ExtensionRequest = { id: lastId, path, args };
+    const id = lastId;
     const timeout = setTimeout(() => {
-      settle(request.id, {
+      settle(id, {
         error: `The extension did not reply within ${replyTimeoutMs / 1000} seconds`
       });
     }, replyTimeoutMs);
 
-    pending.set(request.id, { resolve, timeout });
-    extension.send(JSON.stringify(request));
+    pending.set(id, { resolve, timeout });
+    if (!sendToExtension({ id, path, args })) {
+      settle(id, { error: 'The request is too large. Chrome allows up to 1 MB' });
+    }
   });
 }
 
-export async function listenForExtension(): Promise<void> {
-  const { hostname, port } = new URL(url);
-  const server = new WebSocketServer({
-    host: hostname,
-    port: Number(port),
-    verifyClient: ({ origin }: { origin: string }) => origin === extensionOrigin
+export function listenForExtension(): void {
+  process.stdin.on('readable', readMessages);
+  process.stdin.on('end', () => {
+    process.exit();
   });
-  server.on('connection', handleConnection);
-  await once(server, 'listening');
-  console.log(`Listening for the extension on ${url}`);
+  process.stdout.on('error', () => {
+    process.exit();
+  });
 }

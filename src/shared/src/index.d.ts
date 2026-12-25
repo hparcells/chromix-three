@@ -1,5 +1,5 @@
-/** Address of the server's WebSocket. Typed as a literal so both ends must agree. */
-export type WebSocketUrl = 'ws://127.0.0.1:7443';
+/** Name Chrome knows the server by. Typed as a literal so both ends must agree. */
+export type HostName = 'com.hunterparcells.chromix_three';
 
 /** Where the server listens for clients on Windows. */
 export type WindowsPipe = '\\\\.\\pipe\\chromix-three';
@@ -19,12 +19,12 @@ export type Reply = { result: unknown } | { error: string };
 /** Server -> extension. */
 export type ExtensionRequest = ChromeRequest & { id: number };
 
-/** Extension -> server: the reply to the request with the same `id`. */
-export type ExtensionReply = Reply & { id: number };
-
-/** Extension -> server: sent periodically so Chrome keeps the service worker running. */
-export interface KeepAlive {
-  type: 'keepalive';
+/** Server -> extension: whether this server or another profile's receives the commands. */
+export interface ServerStatus {
+  status: 'connected' | 'otherProfile';
 }
 
-export type ExtensionMessage = ExtensionReply | KeepAlive;
+export type ServerMessage = ExtensionRequest | ServerStatus;
+
+/** Extension -> server: the reply to the request with the same `id`. */
+export type ExtensionReply = Reply & { id: number };

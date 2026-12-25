@@ -5,15 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "lint": "eslint .",
-    "dev": "node --watch ../../dist/server/index.js"
+    "lint": "eslint ."
   },
   "devDependencies": {
     "@chromix-three/shared": "*",
-    "@types/node": "^24.0.0",
-    "@types/ws": "^8.18.2"
-  },
-  "dependencies": {
-    "ws": "^8.23.4"
+    "@types/node": "^24.0.0"
   }
 }

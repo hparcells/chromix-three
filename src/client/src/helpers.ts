@@ -27,12 +27,12 @@ export async function forMatchingTabs(
 
 export function requireFilter(filters: string[], usage: string): void {
   if (filters.every((filter) => filter.trim() === '')) {
-    throw new UsageError(`Refusing to change every open tab; usage: ${usage}`);
+    throw new UsageError(`Refusing to change every open tab. Usage: ${usage}`);
   }
 }
 
 export function requireArguments(args: string[], usage: string): void {
   if (args.length === 0 || args[0] === '') {
-    throw new UsageError(`Missing argument; usage: ${usage}`);
+    throw new UsageError(`Missing argument. Usage: ${usage}`);
   }
 }

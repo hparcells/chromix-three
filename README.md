@@ -33,6 +33,8 @@ chromix-three <command> [arguments]
 | `file <path...>`            | Show a local file, reloading its tab if it's already open |
 | `raw <path> [argument...]`  | Call any Chrome API the extension can use                 |
 | `ping`                      | Check that everything is connected                        |
+| `install`                   | Let Chrome start the server. Run it once.                 |
+| `uninstall`                 | Undo `install`                                            |
 | `help`                      | Show all commands, aliases and filters                    |
 
 ### Filters

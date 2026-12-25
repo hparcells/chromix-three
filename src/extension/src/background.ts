@@ -1,45 +1,40 @@
-import type { ExtensionRequest, KeepAlive, WebSocketUrl } from '@chromix-three/shared';
+import type { HostName, ServerMessage } from '@chromix-three/shared';
+import { writeLog } from './log.js';
 import { handleRequest } from './request.js';
 import { setStatus } from './status.js';
 
-const SERVER_URL: WebSocketUrl = 'ws://127.0.0.1:7443';
-const KEEP_ALIVE: KeepAlive = { type: 'keepalive' };
-const KEEP_ALIVE_MS = 20000;
-const RETRY_MS = 2000;
-const OTHER_PROFILE_CODE = 1013;
+const HOST_NAME: HostName = 'com.hunterparcells.chromix_three';
+const RETRY_MS = 3000;
 
-let socket: WebSocket | null = null;
+let port: chrome.runtime.Port | null = null;
 let retryTimer = 0;
 
 function connect(): void {
-  if (socket) {
+  if (port) {
     return;
   }
   clearTimeout(retryTimer);
 
-  const current = new WebSocket(SERVER_URL);
-  let keepAliveTimer = 0;
-  socket = current;
+  const current = chrome.runtime.connectNative(HOST_NAME);
+  port = current;
 
-  function send(message: string): void {
-    if (current.readyState === WebSocket.OPEN) {
-      current.send(message);
+  current.onMessage.addListener(async (message: ServerMessage) => {
+    if ('status' in message) {
+      setStatus(message.status);
+      writeLog(message.status === 'connected' ? 'Connected' : 'Another profile is connected');
+      return;
     }
-  }
-
-  current.addEventListener('open', () => {
-    setStatus('connected');
-    keepAliveTimer = setInterval(send, KEEP_ALIVE_MS, JSON.stringify(KEEP_ALIVE));
+    const reply = await handleRequest(message);
+    writeLog('error' in reply ? `${message.path} failed: ${reply.error}` : message.path);
+    if (port === current) {
+      current.postMessage(reply);
+    }
   });
 
-  current.addEventListener('message', ({ data }: MessageEvent<string>) => {
-    handleRequest(JSON.parse(data) as ExtensionRequest).then(send);
-  });
-
-  current.addEventListener('close', ({ code }) => {
-    setStatus(code === OTHER_PROFILE_CODE ? 'otherProfile' : 'disconnected');
-    clearInterval(keepAliveTimer);
-    socket = null;
+  current.onDisconnect.addListener(() => {
+    writeLog(`Disconnected: ${chrome.runtime.lastError?.message ?? 'No reason given'}`);
+    setStatus('disconnected');
+    port = null;
     retryTimer = setTimeout(connect, RETRY_MS);
   });
 }

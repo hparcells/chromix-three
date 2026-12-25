@@ -5,7 +5,7 @@
     <title>chromix-three for Chrome</title>
     <meta
       name="claude:search"
-      content="Landing page for chromix-three, an open source tool that controls open Chrome tabs from a terminal, script or hotkey. Laid out like a manual page: visitors copy the install command, download the required Chrome extension, start the server and read a short list of commands. Light grey text on a dark grey background with a blinking cursor."
+      content="Landing page for chromix-three, an open source tool that controls open Chrome tabs from a terminal, script or hotkey. Laid out like a manual page: visitors copy the install and set up commands, download the required Chrome extension and read a short list of commands. Light grey text on a dark grey background with a blinking cursor."
     />
     <meta
       name="description"
@@ -191,6 +191,14 @@
         </div>
       </section>
       <section>
+        <h2>Set up</h2>
+        <div>
+          <code>chromix-three install</code>
+          <button type="button">copy</button>
+          <p class="note">Lets Chrome start chromix-three by itself. You only do this once.</p>
+        </div>
+      </section>
+      <section>
         <h2>Extension</h2>
         <div>
           <a
@@ -202,14 +210,6 @@
             Required: commands can't reach Chrome without it. Unzip it, open
             <code>chrome://extensions</code>, turn on Developer mode, then click Load unpacked.
           </p>
-        </div>
-      </section>
-      <section>
-        <h2>Server</h2>
-        <div>
-          <code>chromix-three-server</code>
-          <button type="button">copy</button>
-          <p class="note">Leave it running and use a second terminal for commands.</p>
         </div>
       </section>
       <section>

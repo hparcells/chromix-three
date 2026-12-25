@@ -13,7 +13,9 @@ const NEWLINE = 0x0a;
 
 function describeSocketError(error: NodeJS.ErrnoException): Error {
   if (error.code === 'ENOENT' || error.code === 'ECONNREFUSED') {
-    return new Error('The server is not running; start it with chromix-three-server');
+    return new Error(
+      'Chrome is not connected. Check that it is open with the extension enabled, or run chromix-three install.'
+    );
   }
   return new Error(`The connection to the server failed: ${error.message}`);
 }

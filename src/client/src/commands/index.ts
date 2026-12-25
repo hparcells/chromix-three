@@ -2,6 +2,7 @@ import { UsageError, type Command } from '../helpers.js';
 import { file } from './file.js';
 import { focus, select } from './focus.js';
 import { createHelp } from './help.js';
+import { install, uninstall } from './install.js';
 import { list, listIds } from './list.js';
 import { navigate } from './navigate.js';
 import { open } from './open.js';
@@ -21,7 +22,9 @@ const commands: Command[] = [
   open,
   file,
   raw,
-  ping
+  ping,
+  install,
+  uninstall
 ];
 const commandsByName = new Map(
   [...commands, createHelp(commands)].flatMap((command) =>
@@ -32,7 +35,7 @@ const commandsByName = new Map(
 export async function runCommand(name: string, args: string[]): Promise<void> {
   const command = commandsByName.get(name);
   if (!command) {
-    throw new UsageError(`Unknown command: ${name}; see chromix-three --help`);
+    throw new UsageError(`Unknown command: ${name}. See chromix-three --help`);
   }
   await command.run(args);
 }
