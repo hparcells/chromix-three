@@ -1,8 +1,8 @@
 /** Name Chrome knows the server by. Typed as a literal so both ends must agree. */
 export type HostName = 'com.hunterparcells.chromix_three';
 
-/** Where the server listens for clients on Windows. */
-export type WindowsPipe = '\\\\.\\pipe\\chromix-three';
+/** Where the server listens for clients on Windows. Ends with the username, because every account shares the same pipes. */
+export type WindowsPipe = `\\\\.\\pipe\\chromix-three-${string}`;
 
 /** File name, inside the home directory, of the socket used on macOS and Linux. */
 export type SocketFileName = '.chromix-three.sock';

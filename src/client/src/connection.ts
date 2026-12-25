@@ -1,9 +1,9 @@
 import { connect } from 'node:net';
-import { homedir } from 'node:os';
+import { homedir, userInfo } from 'node:os';
 import { join } from 'node:path';
 import type { ChromeRequest, Reply, SocketFileName, WindowsPipe } from '@chromix-three/shared';
 
-const WINDOWS_PIPE: WindowsPipe = '\\\\.\\pipe\\chromix-three';
+const WINDOWS_PIPE: WindowsPipe = `\\\\.\\pipe\\chromix-three-${userInfo().username}`;
 const SOCKET_FILE_NAME: SocketFileName = '.chromix-three.sock';
 const SERVER_ADDRESS =
   process.platform === 'win32' ? WINDOWS_PIPE : join(homedir(), SOCKET_FILE_NAME);

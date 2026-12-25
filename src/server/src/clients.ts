@@ -2,13 +2,13 @@ import type { ChromeRequest, Reply, SocketFileName, WindowsPipe } from '@chromix
 import { once } from 'node:events';
 import { rmSync } from 'node:fs';
 import { connect, createServer, type Socket } from 'node:net';
-import { homedir } from 'node:os';
+import { homedir, userInfo } from 'node:os';
 import { join } from 'node:path';
 
 import { askExtension, sendToExtension } from './extension.js';
 import { parseJson } from './json.js';
 
-const windowsPipe: WindowsPipe = '\\\\.\\pipe\\chromix-three';
+const windowsPipe: WindowsPipe = `\\\\.\\pipe\\chromix-three-${userInfo().username}`;
 const socketFileName: SocketFileName = '.chromix-three.sock';
 const onWindows = process.platform === 'win32';
 const address = onWindows ? windowsPipe : join(homedir(), socketFileName);
