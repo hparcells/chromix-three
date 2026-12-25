@@ -1,9 +1,10 @@
 import chalk from 'chalk';
 import { tabAddress } from '../tabs.js';
-import { forMatchingTabs, getMatchingTabs, type Command } from '../helpers.js';
+import { forMatchingTabs, getMatchingTabs, UsageError, type Command } from '../helpers.js';
 import { formatTable } from '../table.js';
 
 const PRETTY_FLAGS = ['--pretty', '-p'];
+const JSON_FLAG = '--json';
 const DEFAULT_WIDTH = 80;
 
 async function printTable(filters: string[]): Promise<void> {
@@ -14,14 +15,27 @@ async function printTable(filters: string[]): Promise<void> {
   }
 }
 
+async function printJson(filters: string[]): Promise<void> {
+  console.log(JSON.stringify(await getMatchingTabs(filters)));
+}
+
 export const list: Command = {
   names: ['ls', 'list', 'tabs'],
-  usage: 'ls [--pretty] [filter...]',
-  description: 'list tabs as "id url title", or as a table with --pretty or -p',
+  usage: 'ls [--pretty | --json] [filter...]',
+  description: 'list tabs as "id url title", a table (--pretty or -p) or JSON',
   async run(args) {
-    const filters = args.filter((arg) => !PRETTY_FLAGS.includes(arg));
-    if (filters.length < args.length) {
+    const pretty = args.some((arg) => PRETTY_FLAGS.includes(arg));
+    const json = args.includes(JSON_FLAG);
+    const filters = args.filter((arg) => arg !== JSON_FLAG && !PRETTY_FLAGS.includes(arg));
+    if (pretty && json) {
+      throw new UsageError(`Use either --pretty or --json. Usage: ${list.usage}`);
+    }
+    if (pretty) {
       await printTable(filters);
+      return;
+    }
+    if (json) {
+      await printJson(filters);
       return;
     }
     await forMatchingTabs(filters, async (tab) => {

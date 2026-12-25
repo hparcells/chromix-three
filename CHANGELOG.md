@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `chromix-three --version`, which shows the installed version.
+- `chromix-three ls --json`, which lists tabs as JSON.
 - Colors in the terminal.
 
 ## [2.0.0] - 2026-12-24

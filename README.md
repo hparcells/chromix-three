@@ -20,23 +20,23 @@ See [INSTALL-INSTRUCTIONS.md](INSTALL-INSTRUCTIONS.md).
 chromix-three <command> [arguments]
 ```
 
-| Command                     | What it does                                              |
-| --------------------------- | --------------------------------------------------------- |
-| `ls [filter...]`            | List tabs. Add `--pretty` or `-p` for a table.            |
-| `tid [filter...]`           | List tab ids only                                         |
-| `focus [filter...]`         | Switch to a tab and bring its window forward              |
-| `select [filter...]`        | Switch to a tab without bringing its window forward       |
-| `open <address...>`         | Open tabs. Use full addresses, including `https://`.      |
-| `url <address> <filter...>` | Send matching tabs to another address                     |
-| `reload [filter...]`        | Reload tabs                                               |
-| `rm <filter...>`            | Close tabs                                                |
-| `file <path...>`            | Show a local file, reloading its tab if it's already open |
-| `raw <path> [argument...]`  | Call any Chrome API the extension can use                 |
-| `ping`                      | Check that everything is connected                        |
-| `install`                   | Let Chrome start the server. Run it once.                 |
-| `uninstall`                 | Undo `install`                                            |
-| `version`                   | Show the installed version. Also `--version` or `-v`.     |
-| `help`                      | Show all commands, aliases and filters                    |
+| Command                     | What it does                                                |
+| --------------------------- | ----------------------------------------------------------- |
+| `ls [filter...]`            | List tabs. Add `--pretty` or `-p` for a table, or `--json`. |
+| `tid [filter...]`           | List tab ids only                                           |
+| `focus [filter...]`         | Switch to a tab and bring its window forward                |
+| `select [filter...]`        | Switch to a tab without bringing its window forward         |
+| `open <address...>`         | Open tabs. Use full addresses, including `https://`.        |
+| `url <address> <filter...>` | Send matching tabs to another address                       |
+| `reload [filter...]`        | Reload tabs                                                 |
+| `rm <filter...>`            | Close tabs                                                  |
+| `file <path...>`            | Show a local file, reloading its tab if it's already open   |
+| `raw <path> [argument...]`  | Call any Chrome API the extension can use                   |
+| `ping`                      | Check that everything is connected                          |
+| `install`                   | Let Chrome start the server. Run it once.                   |
+| `uninstall`                 | Undo `install`                                              |
+| `version`                   | Show the installed version. Also `--version` or `-v`.       |
+| `help`                      | Show all commands, aliases and filters                      |
 
 ### Filters
 
